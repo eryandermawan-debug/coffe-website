@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberta Coffeeshop | Brew the Thought, Taste the Antithesis</title>
+    <meta name="description" content="Premium minimalist coffeeshop providing the best coffee experience.">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Liberta.</div>
+            <nav>
+                <ul class="nav-links">
+                    <li class="nav-item active" onclick="app.navigate('home')">Home</li>
+                    <li class="nav-item" onclick="app.navigate('about')">About</li>
+                    <li class="nav-item" onclick="app.navigate('menu')">Menu</li>
+                    <li class="nav-item" onclick="app.navigate('contact')">Contact</li>
+                </ul>
+            </nav>
+            <div class="cart-icon-container" onclick="app.navigate('order')">
+                <i class="fa fa-shopping-bag" style="color: var(--color-gold); font-size: 1.2rem;"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-root">
+
+        <!-- Home / Hero Section -->
+        <section id="home" class="section">
+            <div class="container hero-content">
+                <h1>Liberta CoffeShop,<br><span>Kebebasan dalam setiap Tegukan</span></h1>
+                <p class="hero-tagline">A cup of perspective in a chaotic world.</p>
+                <button class="btn-primary" onclick="app.navigate('menu')">Order Now</button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Philosophy</h2>
+                <div class="about-content">
+                    <div class="philosophy-card">
+                        <h3>Liberta.</h3>
+                        <p class="philosophy-text">
+                            liberta adalah sebuah coffeshop.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Our Menu</h2>
+
+                <div class="menu-categories">
+                    <button class="category-btn active" onclick="app.filterMenu('all')">All</button>
+                    <button class="category-btn" onclick="app.filterMenu('coffee')">Coffee</button>
+                    <button class="category-btn" onclick="app.filterMenu('non-coffee')">Non-Coffee</button>
+                    <button class="category-btn" onclick="app.filterMenu('snack')">Snacks</button>
+                </div>
+
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Menu items will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Order / Cart Section -->
+        <section id="order" class="section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Your Order</h2>
+
+                <div class="order-container">
+                    <!-- Order Form -->
+                    <div class="order-form">
+                        <h3>Customer Details</h3>
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" id="cust-name" class="form-input" placeholder="Masukkan nama anda">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Nomor WhatsApp</label>
+                            <input type="tel" id="cust-wa" class="form-input" placeholder="08xxxxxxxxxx">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Metode Pengambilan</label>
+                            <select id="cust-method" class="form-select">
+                                <option value="Dine In">Dine In (Makan di tempat)</option>
+                                <option value="Take Away">Take Away (Bungkus)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Catatan Tambahan</label>
+                            <textarea id="cust-notes" class="form-textarea" rows="3"
+                                placeholder="Contoh: Kopi kurang gula, jangan pakai es, dll."></textarea>
+                        </div>
+                        <button class="btn-primary" style="width: 100%; margin-top: 10px;"
+                            onclick="app.submitOrder()">Kirim Pesanan</button>
+                    </div>
+
+                    <!-- Cart Summary -->
+                    <div class="cart-summary">
+                        <h3>Cart Summary</h3>
+                        <div class="cart-items" id="cart-items">
+                            <!-- Cart items will be injected by JS -->
+                            <p style="text-align: center; color: #777; margin-top: 20px;">Keranjang kosong.</p>
+                        </div>
+                        <div class="total-section">
+                            <span>Total</span>
+                            <span id="cart-total">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section" style="display: none;">
+            <div class="container">
+                <h2 class="section-title">Find Us</h2>
+                <div class="contact-details">
+                    <p style="margin-bottom: 20px;"><i class="fa fa-map-marker-alt" style="color:var(--color-gold)"></i>
+                        Jln. Lobak</p>
+                    <p><i class="fa fa-clock" style="color:var(--color-gold)"></i> Everyday: 08.00 - 23.00 WIB</p>
+
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Liberta Coffeeshop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
